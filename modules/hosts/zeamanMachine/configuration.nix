@@ -2,42 +2,15 @@
 
   flake.nixosModules.zeamanuelMachineConfig = { pkgs, ... }: {
     boot.loader.systemd-boot.enable = true;
-    boot.loader.timeout = 2;
-    boot.loader.grub.theme = "${pkgs.kdePackages.breeze-grub}/grub/themes/breeze";
+    boot.loader.timeout = 3;
     boot.loader.efi.canTouchEfiVariables = true;
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
-    boot.initrd = {
-      verbose = false;
-      systemd.services.plymouth-start = {
-        after = [ "systemd-modules-load.service" ];
-        requires = [ "systemd-modules-load.service" ];
-      };
-    };
-
-    boot = {
-      kernelParams = [
-        "quiet"
-        "splash"
-      ];
-
-      consoleLogLevel = 3;
-
-      plymouth = {
-        enable = true;
-        theme = "red_loader";
-        themePackages = with pkgs; [
-          (adi1090x-plymouth-themes.override {
-            selected_themes = [ "red_loader" ];
-          })
-        ];
-      };
-    };
-
+    
     swapDevices = [
       {
         device = "/var/lib/swapfile";
-        size = 8 * 1024;
+        size = 4 * 1024;
       }
     ];
 
@@ -49,8 +22,6 @@
 
     networking.hostName = "zeamanuelMachine";
     networking.networkmanager.enable = true;
-    networking.firewall.trustedInterfaces = [ "virbr0" ];
-
     hardware.graphics.enable = true;
 
     nixpkgs.config.allowUnfree = true;
@@ -82,7 +53,6 @@
       extraGroups = [
         "networkmanager"
         "wheel"
-        "libvirtd"
       ];
       shell = pkgs.fish;
     };
