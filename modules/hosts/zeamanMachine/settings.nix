@@ -11,10 +11,10 @@
       options = "--delete-older-than 5d";
     };
 
-    nix.optimise = {
-      automatic = true;
-      dates = "03:45";
-    };
+    # nix.optimise = {
+      # automatic = true;
+      # dates = "03:45";
+    # };
 
     systemd.services.NetworkManager-wait-online.enable = false;
 
