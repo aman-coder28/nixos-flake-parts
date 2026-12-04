@@ -7,7 +7,6 @@
       self.nixosModules.Services
       self.nixosModules.SysPackages
       self.nixosModules.Security
-      inputs.noctalia.nixosModules.default
       {
         nixpkgs.overlays = [
           inputs.helium-flake.overlays.default
