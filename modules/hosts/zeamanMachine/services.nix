@@ -1,7 +1,6 @@
 { ... }: {
   flake.nixosModules.Services = { pkgs, ... }: {
-    services.desktopManager.gnome.enable = true;
-
+    
     services.displayManager.noctalia-greeter = {
       enable = true;
       settings = {
@@ -19,16 +18,12 @@
       xwayland.enable = true;
     };
     programs.niri.enable = true;
-    programs.umbriel.enable = true;
-
+ 
     programs.nh = {
       enable = true;
 
       flake = "/home/zeamanuel/Code/config/nixos-flake-parts#zeamanuelMachine";
     };
-
-    virtualisation.libvirtd.enable = true;
-    programs.virt-manager.enable = true;
 
     services.keyd = {
       enable = true;
@@ -49,8 +44,6 @@
       MatchName=keyd virtual keyboard
       AttrKeyboardIntegration=internal
     '';
-
-    services.flatpak.enable = true;
 
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
