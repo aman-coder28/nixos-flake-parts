@@ -69,7 +69,7 @@
       hyprland-qt-support
       hyprland-qtutils
       hypridle
-      # noctalia
+      noctalia
       noctalia-greeter
 
       quickshell
@@ -108,17 +108,11 @@
       xhost
       emojify
       gnome-mahjongg
-      localsend
-      refine
-      brave
  
       proton-vpn
-      proton-pass
       resources
       amberol
       gpu-screen-recorder
-      clamav
-      clamtk
       emojify
 
       helium
