@@ -12,10 +12,6 @@
       home.homeDirectory = "/home/zeamanuel";
       home.backupFileExtension = "backup";
 
-      imports = [
-        self.homeModules.ZedConfig
-      ];
-
       programs.starship = {
         enable = true;
         enableFishIntegration = true;
