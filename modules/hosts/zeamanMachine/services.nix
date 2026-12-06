@@ -19,13 +19,7 @@
     };
     programs.niri.enable = true;
  
-    programs.nh = {
-      enable = true;
-
-      flake = "/home/zeamanuel/Code/config/nixos-flake-parts#zeamanuelMachine";
-    };
-
-    services.keyd = {
+    /* services.keyd = {
       enable = true;
       keyboards.default = {
         ids = [ "*" ];
@@ -43,7 +37,7 @@
       MatchUdevType=keyboard
       MatchName=keyd virtual keyboard
       AttrKeyboardIntegration=internal
-    '';
+    ''; */
 
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
@@ -58,7 +52,7 @@
     services.thermald.enable = true;
     powerManagement = {
       enable = true;
-      powertop.enable = true;
+      # powertop.enable = true;
     };
     services.upower.enable = true;
     hardware.bluetooth.enable = true;
