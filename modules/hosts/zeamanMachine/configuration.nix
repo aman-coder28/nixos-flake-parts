@@ -6,20 +6,6 @@
     boot.loader.efi.canTouchEfiVariables = true;
     boot.kernelPackages = pkgs.linuxPackages_latest;
 
-    
-    swapDevices = [
-      {
-        device = "/var/lib/swapfile";
-        size = 4 * 1024;
-      }
-    ];
-
-    zramSwap = {
-      enable = true;
-      algorithm = "zstd";
-      memoryPercent = 50;
-    };
-
     networking.hostName = "zeamanuelMachine";
     networking.networkmanager.enable = true;
     hardware.graphics.enable = true;
@@ -46,6 +32,7 @@
     };
 
     programs.fish.enable = true;
+    services.gvfs.enable = true;
 
     users.users."zeamanuel" = {
       isNormalUser = true;
