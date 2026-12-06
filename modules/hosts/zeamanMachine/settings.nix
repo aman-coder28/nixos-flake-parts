@@ -16,7 +16,15 @@
       # dates = "03:45";
     # };
 
-    systemd.services.NetworkManager-wait-online.enable = false;
+     documentation = {
+       enable = false;
+       man.enable = false;
+       info.enable = false;
+       doc.enable = false;
+       nixos.enable = false;
+     };
+
+    # systemd.services.NetworkManager-wait-online.enable = false;
 
     environment.sessionVariables = {
       NIXOS_OZONE_WL = "1";
